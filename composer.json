@@ -1,13 +1,13 @@
 {
     "require": {
-        "php": "^8.3",
+        "php": "^8.5",
         "ext-openssl": "*",
         "phpmailer/phpmailer": "^7.0",
-        "vlucas/phpdotenv": "^5.7"
+        "vlucas/phpdotenv": "^5.8.1"
     },
     "config": {
         "platform": {
-            "php": "8.3.0"
+            "php": "8.5.0"
         },
         "sort-packages": true
     }
