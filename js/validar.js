@@ -63,9 +63,13 @@ function validar(){
                 'telefono' : telefono,
                 'mensaje' : mensaje,
             },
-            async: false,
+            dataType: 'json',
             success : function(response) {
-                $('submitSuccessMessage').fadeIn();
+                if (!response.ok) {
+                    alert(response.message || "Mensaje no enviado, intente en otro momento.");
+                    return;
+                }
+                $('#submitSuccessMessage').fadeIn();
                 $("#name").val('');
                 $("#company").val('');
                 $("#email").val('');
@@ -73,8 +77,9 @@ function validar(){
                 $("#message").val('');
                 alert("Mensaje enviado correctamente.");
             },
-            error: function() {
-                alert("Mensaje no enviado, intente en otro momento.");
+            error: function(xhr) {
+                var response = xhr.responseJSON;
+                alert(response && response.message ? response.message : "Mensaje no enviado, intente en otro momento.");
             }
         });
     }
